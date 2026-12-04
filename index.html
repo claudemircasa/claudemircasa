@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claudemir Casa</title>
+<meta name="description" content="Estatísticas, produtos, pesquisas e certificados de Claudemir Casa, fundador e CTO da Governor.">
+<meta property="og:title" content="Claudemir Casa, sempre maior ou igual">
+<meta property="og:description" content="Cada traço é uma contribuição real no GitHub. Estatísticas, produtos, pesquisas e certificados.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://claudemircasa.github.io/claudemircasa/">
+<meta property="og:image" content="https://claudemircasa.github.io/claudemircasa/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* IDEIA    o símbolo da Governor é um operador (>=); aqui ele opera sobre dados reais
+   IMAGEM   um traço por contribuição, dos dois lados do símbolo; os mesmos traços se reorganizam por ano e por dia da semana
+   COR      preto e branco; as cinco cores só no símbolo e na faixa; azul e violeta nas badges; âmbar no destaque do ponteiro
+   TIPO     Poppins 600 e 400 */
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(assets/fonts/poppins-400.woff2) format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(assets/fonts/poppins-600.woff2) format('woff2'); }
+:root { color-scheme: dark; --ink: #fff; --muted: #b8b8b8; --line: #333; --past: #8c8c8c; --bg: #000; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Poppins, Arial, sans-serif; overflow-x: clip; }
+.band { padding: clamp(48px, 6vw, 88px) max(5vw, 16px); }
+.in { max-width: 1240px; margin: 0 auto; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2 { font-weight: 600; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(28px, 3.5vw, 46px); max-width: 21em; }
+h2 { font-size: clamp(26px, 3vw, 40px); }
+h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid #ffa800; outline-offset: 4px; }
+.muted { color: var(--muted); }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px max(5vw, 16px, (100% - 1240px) / 2); }
+.top strong { display: block; font-weight: 600; font-size: 18px; line-height: 1.3; }
+.top img { display: block; height: 24px; width: auto; }
+.hero { padding-top: 16px; padding-bottom: 40px; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: end; min-height: 104px; }
+.views { display: flex; border: 1px solid #666; }
+.views button { font: inherit; font-size: 15px; color: var(--ink); background: none; border: 0; min-height: 44px; padding: 0 18px; cursor: pointer; white-space: nowrap; }
+.views button:hover { background: #222; }
+.views button[aria-pressed=true] { background: #fff; color: #000; }
+.fig { position: relative; height: clamp(400px, 56vh, 540px); margin-top: 36px; }
+.fig canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.label { position: absolute; pointer-events: none; white-space: nowrap; line-height: 1.1; }
+.label b { display: block; font-weight: 600; letter-spacing: -.02em; }
+.label span { color: var(--muted); font-size: 15px; }
+.label.big b { font-size: clamp(40px, 5vw, 64px); }
+.label.mid { transform: translateX(-50%); text-align: center; }
+.label.mid b { font-size: 15px; letter-spacing: 0; }
+.label.mid span { font-size: 14px; }
+.mark { position: absolute; pointer-events: none; }
+.mark rect { animation: bar .42s cubic-bezier(.2, 0, 0, 1) both; transform-box: fill-box; transform-origin: left center; }
+@keyframes bar { from { transform: scaleX(0); opacity: 0; } }
+.tip { position: absolute; z-index: 1; pointer-events: none; background: #fff; color: #000; padding: 8px 12px; font-size: 14px; line-height: 1.3; white-space: nowrap; }
+.tip b { display: block; font-weight: 600; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 28px; font-size: 14px; color: var(--muted); }
+summary { cursor: pointer; }
+table { border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; }
+td, th { text-align: right; padding: 4px 24px 4px 0; font-weight: 400; }
+.stripe { height: 6px; background: linear-gradient(90deg, #04f 20%, #00b359 0 40%, #ffa800 0 60%, #fa0064 0 80%, #6818f8 0); }
+
+.code { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px 72px; }
+.nums { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; margin-top: 36px; }
+.nums div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.nums dd { font-size: clamp(34px, 4vw, 48px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
+.nums dt { color: var(--muted); font-size: 15px; line-height: 1.4; }
+.langs li { display: grid; grid-template-columns: 7em minmax(0, 1fr) 2em; gap: 16px; align-items: center; padding: 11px 0; }
+.langs i { display: flex; height: 22px; }
+.langs i u { flex: 0 0 var(--u); border-right: 3px solid var(--bg); background: repeating-linear-gradient(#fff 0 4px, transparent 4px 6px); }
+.langs b { font-weight: 600; text-align: right; }
+.langs p { margin-top: 12px; font-size: 14px; }
+
+.lab { --bg: #fff; --ink: #000; --muted: #555; --line: #d4d4d4; background: var(--bg); color: var(--ink); color-scheme: light; }
+.lab .in { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 72px; }
+.lab ul { margin-top: 28px; }
+.lab li { border-top: 1px solid var(--line); }
+.lab li a { display: block; padding: 18px 0; text-decoration: none; }
+.lab li a:hover h3 { color: #04f; text-decoration: underline; }
+.lab li p { color: var(--muted); margin-top: 2px; }
+.lab :focus-visible { outline-color: #04f; }
+
+.certs { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px 72px; }
+.certs p { margin-top: 20px; max-width: 26em; }
+.certs ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.certs img { display: block; width: 100%; height: auto; transition: transform .18s cubic-bezier(.2, 0, 0, 1); }
+.certs a { display: block; }
+.certs a:hover img { transform: translateY(-6px); }
+footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; }
+footer img { display: block; height: 40px; width: auto; }
+footer.band { padding-block: 48px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+@media (max-width: 860px) {
+  .head, .code, .lab .in, .certs { grid-template-columns: minmax(0, 1fr); }
+  .views { justify-self: start; }
+}
+@media (max-width: 600px) {
+  .top img { height: 18px; }
+  .top span { font-size: 13px; }
+  .views { width: 100%; }
+  .views button { flex: 1 1 auto; padding: 0 8px; font-size: 14px; }
+  .fig { height: 560px; margin-top: 28px; }
+  .label.mid b, .label.mid span { font-size: 13px; }
+  .certs ul { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .langs li { grid-template-columns: 6em minmax(0, 1fr) 1.6em; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark rect { animation: none; }
+  .certs img { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><strong>Claudemir Casa</strong><span class="muted">Fundador e CTO da Governor</span></div>
+  <a href="https://governor.ltd"><img src="assets/governor-lockup-dark.svg" width="170" height="24" alt="Governor"></a>
+</header>
+
+<main>
+<section class="band hero"><div class="in">
+  <div class="head">
+    <h1 id="finding" aria-live="polite">Cada traço é uma contribuição no GitHub.</h1>
+    <div class="views" role="group" aria-label="Organizar os traços">
+      <button type="button" data-view="sum" aria-pressed="true">A conta</button>
+      <button type="button" data-view="year" aria-pressed="false">Por ano</button>
+      <button type="button" data-view="week" aria-pressed="false">Por dia da semana</button>
+    </div>
+  </div>
+  <figure class="fig" id="fig"><canvas id="field" role="img"></canvas><div id="labels"></div><div class="tip" id="tip" hidden></div></figure>
+  <div class="foot">
+    <span id="key"></span>
+    <details><summary>Ver os números por ano</summary><table><thead><tr><th scope="col">Ano</th><th scope="col">Contribuições</th></tr></thead><tbody id="rows"></tbody></table></details>
+    <span id="updated"></span>
+  </div>
+</div></section>
+<div class="stripe"></div>
+
+<section class="band"><div class="in code">
+  <div>
+    <h2 id="langtitle">Linguagens</h2>
+    <dl class="nums" id="nums"></dl>
+  </div>
+  <div class="langs"><ul id="langs"></ul><p class="muted">Cada bloco é um repositório, contado pela linguagem principal.</p></div>
+</div></section>
+
+<section class="band lab"><div class="in">
+  <div>
+    <h2>Produtos que saem do laboratório</h2>
+    <ul>
+      <li><a href="https://governor.ltd/products/gph"><h3>gPh</h3><p>Pedais, amps e gabinetes em tempo real no seu celular.</p></a></li>
+      <li><a href="https://governor.ltd/products/vph"><h3>Voice Studio</h3><p>Afinação automática e efeitos de voz ao vivo.</p></a></li>
+      <li><a href="https://governor.ltd/products/harpa-crista"><h3>Harpa Cristã Cifrada</h3><p>O hinário oficial, na palma da sua mão.</p></a></li>
+      <li><a href="https://governor.ltd/products/direct-framework"><h3>Direct Framework</h3><p>Sites rápidos com CMS, prontos para buscadores e agentes de IA.</p></a></li>
+      <li><a href="https://governor.ltd/products/aml"><h3>AML</h3><p>A linguagem da Governor para desenvolvimento guiado por IA.</p></a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Pesquisas publicadas em coautoria</h2>
+    <ul>
+      <li><a href="https://governor.ltd/research/gcn-obstetric-hospitalization-flows"><h3 lang="en">Graph Convolutional Networks for Temporal Vulnerability Classification in Obstetric Hospitalization Flows from SUS</h3><p>SIBGRAPI 2026</p></a></li>
+      <li><a href="https://governor.ltd/research/multimodal-emotion-recognition-children"><h3 lang="en">A Computerized Multimodal Battery for Emotion Recognition and Visual Attention Assessment in School-Aged Children</h3><p>ICEIS 2026</p></a></li>
+      <li><a href="https://governor.ltd/research/smartwatch-driver-stress-anxiety"><h3 lang="en">A Smartwatch-Based Approach to Support and Analysis of Driver Stress and Anxiety</h3><p>WEBIST 2025</p></a></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="in certs">
+  <div><h2>Certificados em inteligência artificial</h2><p class="muted">Emitidos pela Coursera e autorizados pela IBM. Cada um abre a credencial no Credly.</p></div>
+  <ul>
+    <li><a href="https://www.credly.com/badges/2dd67249-8f62-4cb5-a6fa-41f5ed902e49/public_url"><img src="assets/badges/ai-engineering.svg" width="400" height="400" alt="AI Engineering Professional Certificate"></a></li>
+    <li><a href="https://www.credly.com/badges/d0ae4d1a-13ac-494b-8264-19b800a32b21/public_url"><img src="assets/badges/machine-learning-python.svg" width="400" height="400" alt="Machine Learning with Python"></a></li>
+    <li><a href="https://www.credly.com/badges/77d77ebe-ab00-4d86-9684-2e4870fcb60d/public_url"><img src="assets/badges/deep-learning-keras.svg" width="400" height="400" alt="Deep Learning Essentials with Keras"></a></li>
+    <li><a href="https://www.credly.com/badges/35dab72a-6b83-45bf-8297-a9ea17e7826f/public_url"><img src="assets/badges/computer-vision.svg" width="400" height="400" alt="Computer Vision and Image Processing Essentials"></a></li>
+    <li><a href="https://www.credly.com/badges/5109b87b-46dd-4a8f-82cc-b36594e3d78c/public_url"><img src="assets/badges/deep-neural-networks-pytorch.svg" width="400" height="400" alt="Deep Neural Networks with PyTorch"></a></li>
+    <li><a href="https://www.credly.com/badges/997eef66-82ff-4940-b4f0-29096e3d63ba/public_url"><img src="assets/badges/deep-learning-tensorflow.svg" width="400" height="400" alt="Deep Learning with TensorFlow"></a></li>
+  </ul>
+</div></section>
+</main>
+
+<div class="stripe"></div>
+<footer class="band"><div class="in">
+  <a href="https://governor.ltd"><img src="assets/governor-lockup-dark.svg" width="284" height="40" alt="Governor"></a>
+  <nav aria-label="Links"><a href="https://github.com/claudemircasa">GitHub</a><a href="https://governor.ltd/team/claudemir-casa">Perfil na Governor</a><a href="https://governor.ltd/contact">Contato</a></nav>
+</div></footer>
+
+<script id="stats" type="application/json">{"updated":"2026-12-04","years":[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"repos":125,"languages":[["C++",37],["C",32],["Rust",17],["Dart",7],["Python",7],["HTML",3]],"days":[["2014-06-22",1],["2016-11-10",1],["2017-03-15",1],["2017-03-16",2],["2017-03-22",1],["2017-04-02",1],["2017-04-03",1],["2017-09-06",1],["2019-02-18",2],["2019-06-18",4],["2019-06-19",14],["2019-06-24",1],["2019-06-27",8],["2019-07-24",2],["2019-09-24",2],["2019-09-26",2],["2019-09-27",1],["2019-10-04",1],["2019-10-07",1],["2019-10-15",2],["2019-10-16",3],["2019-11-18",3],["2020-05-01",2],["2020-08-22",1],["2020-09-16",3],["2020-09-24",2],["2020-10-02",3],["2020-12-02",1],["2020-12-09",3],["2020-12-10",1],["2020-12-11",2],["2020-12-15",1],["2021-02-11",1],["2021-03-03",1],["2021-03-27",2],["2021-03-29",2],["2021-04-29",2],["2021-08-16",3],["2021-08-19",2],["2022-08-24",3],["2022-08-26",8],["2022-08-27",2],["2022-08-30",1],["2022-09-02",1],["2023-10-31",1],["2023-11-01",2],["2023-11-08",1],["2023-11-16",1],["2023-11-17",1],["2023-11-24",5],["2023-11-27",4],["2023-11-28",15],["2023-11-29",2],["2023-11-30",2],["2023-12-01",1],["2023-12-02",1],["2023-12-04",1],["2023-12-05",1],["2023-12-06",1],["2023-12-18",15],["2023-12-19",9],["2023-12-21",12],["2023-12-25",1],["2023-12-26",2],["2023-12-28",5],["2024-01-02",2],["2024-01-04",8],["2024-01-08",1],["2024-01-11",1],["2024-01-17",5],["2024-01-19",1],["2024-01-23",2],["2024-01-27",2],["2024-01-29",3],["2024-01-30",2],["2024-01-31",4],["2024-02-02",3],["2024-02-04",1],["2024-02-05",1],["2024-02-07",3],["2024-02-08",1],["2024-02-09",3],["2024-02-10",23],["2024-02-12",7],["2024-02-13",6],["2024-02-14",8],["2024-02-15",2],["2024-02-16",4],["2024-02-18",1],["2024-02-19",4],["2024-02-21",5],["2024-02-23",10],["2024-02-27",1],["2024-02-28",4],["2024-03-01",3],["2024-03-02",5],["2024-03-06",1],["2024-03-07",2],["2024-03-08",1],["2024-03-10",3],["2024-03-11",1],["2024-03-13",1],["2024-03-14",2],["2024-03-15",7],["2024-03-20",3],["2024-03-21",1],["2024-03-24",3],["2024-04-03",1],["2024-04-05",2],["2024-04-15",4],["2024-04-16",4],["2024-04-17",9],["2024-04-20",4],["2024-04-22",5],["2024-04-23",1],["2024-04-24",4],["2024-04-25",1],["2024-04-26",5],["2024-04-27",2],["2024-04-28",1],["2024-04-29",5],["2024-04-30",3],["2024-05-01",5],["2024-05-02",6],["2024-05-03",6],["2024-05-04",1],["2024-05-06",1],["2024-05-07",4],["2024-05-08",3],["2024-05-11",2],["2024-05-12",2],["2024-05-13",1],["2024-05-14",16],["2024-05-15",2],["2024-05-16",2],["2024-05-17",9],["2024-05-19",1],["2024-05-20",4],["2024-05-21",12],["2024-05-22",15],["2024-05-23",4],["2024-05-24",3],["2024-05-26",1],["2024-05-29",3],["2024-05-31",8],["2024-06-02",2],["2024-06-03",4],["2024-06-04",8],["2024-06-05",2],["2024-06-06",2],["2024-06-10",1],["2024-06-17",2],["2024-06-25",2],["2024-06-26",4],["2024-06-27",1],["2024-06-28",2],["2024-07-01",3],["2024-07-05",3],["2024-07-08",1],["2024-07-12",1],["2024-07-19",1],["2024-08-12",3],["2024-08-19",1],["2024-08-20",7],["2024-08-21",7],["2024-08-22",5],["2024-08-23",4],["2024-08-26",1],["2024-08-27",1],["2024-08-29",5],["2024-08-30",2],["2024-09-02",4],["2024-09-03",5],["2024-09-04",1],["2024-09-05",3],["2024-09-06",6],["2024-09-07",1],["2024-09-10",15],["2024-09-11",3],["2024-09-12",2],["2024-09-17",1],["2024-09-19",1],["2024-09-26",2],["2024-10-01",1],["2024-10-02",2],["2024-10-03",1],["2024-10-04",3],["2024-10-07",6],["2024-10-08",4],["2024-10-09",1],["2024-10-10",3],["2024-10-11",7],["2024-10-13",1],["2024-10-14",2],["2024-10-15",1],["2024-10-18",2],["2024-10-21",4],["2024-10-22",4],["2024-10-23",1],["2024-10-24",1],["2024-10-27",1],["2024-10-29",1],["2024-10-30",9],["2024-10-31",1],["2024-11-01",1],["2024-11-05",3],["2024-11-06",6],["2024-11-07",2],["2024-11-11",14],["2024-11-13",3],["2024-11-14",2],["2024-11-15",3],["2024-11-16",3],["2024-11-18",1],["2024-11-21",6],["2024-11-22",1],["2024-12-04",11],["2024-12-06",1],["2024-12-07",1],["2024-12-13",3],["2024-12-17",1],["2024-12-18",1],["2024-12-19",1],["2024-12-20",1],["2024-12-21",2],["2024-12-24",1],["2024-12-25",1],["2024-12-26",1],["2024-12-27",1],["2024-12-28",1],["2024-12-29",4],["2025-01-08",2],["2025-01-15",1],["2025-01-22",2],["2025-01-24",2],["2025-01-28",1],["2025-01-30",1],["2025-02-01",1],["2025-02-21",1],["2025-03-03",2],["2025-03-14",4],["2025-03-15",1],["2025-03-17",4],["2025-03-18",2],["2025-03-21",2],["2025-03-22",1],["2025-03-23",1],["2025-03-24",8],["2025-03-25",4],["2025-03-27",3],["2025-03-28",2],["2025-04-01",2],["2025-04-02",3],["2025-04-03",2],["2025-04-05",2],["2025-04-08",1],["2025-04-09",2],["2025-04-11",3],["2025-04-14",3],["2025-04-15",1],["2025-04-19",1],["2025-04-21",4],["2025-04-22",3],["2025-04-23",1],["2025-04-24",2],["2025-04-25",3],["2025-04-28",1],["2025-05-01",2],["2025-05-02",2],["2025-05-04",1],["2025-05-05",2],["2025-05-06",2],["2025-05-07",2],["2025-05-08",2],["2025-05-09",1],["2025-05-10",1],["2025-05-12",1],["2025-05-13",2],["2025-05-15",4],["2025-05-19",1],["2025-05-20",1],["2025-05-21",1],["2025-05-22",1],["2025-05-26",2],["2025-05-27",1],["2025-05-28",1],["2025-05-31",3],["2025-06-03",2],["2025-06-04",1],["2025-06-09",2],["2025-06-10",1],["2025-06-11",8],["2025-06-12",1],["2025-06-13",2],["2025-06-14",1],["2025-06-15",2],["2025-06-16",1],["2025-06-17",1],["2025-06-18",1],["2025-06-19",3],["2025-06-20",2],["2025-06-21",1],["2025-06-22",2],["2025-06-24",1],["2025-06-25",1],["2025-06-26",4],["2025-06-28",1],["2025-06-30",1],["2025-07-01",2],["2025-07-03",3],["2025-07-04",5],["2025-07-10",1],["2025-07-13",4],["2025-07-22",2],["2025-07-24",7],["2025-07-25",3],["2025-07-26",3],["2025-07-28",2],["2025-07-29",3],["2025-07-30",11],["2025-07-31",4],["2025-08-01",1],["2025-08-02",1],["2025-08-03",1],["2025-08-04",1],["2025-08-05",26],["2025-08-06",3],["2025-08-07",1],["2025-08-08",2],["2025-08-09",1],["2025-08-11",2],["2025-08-13",4],["2025-08-14",3],["2025-08-15",14],["2025-08-16",7],["2025-08-23",2],["2025-08-26",1],["2025-08-28",1],["2025-09-01",1],["2025-09-08",8],["2025-09-09",3],["2025-09-10",3],["2025-09-11",1],["2025-09-12",1],["2025-09-13",1],["2025-09-15",1],["2025-09-16",2],["2025-09-20",2],["2025-09-22",1],["2025-09-23",2],["2025-09-24",1],["2025-09-25",1],["2025-09-29",3],["2025-09-30",2],["2025-10-02",2],["2025-10-07",5],["2025-10-08",3],["2025-10-09",5],["2025-10-11",2],["2025-10-12",20],["2025-10-13",4],["2025-10-14",11],["2025-10-15",14],["2025-10-16",6],["2025-10-17",3],["2025-10-18",1],["2025-10-19",12],["2025-10-20",1],["2025-10-21",4],["2025-10-22",1],["2025-10-23",1],["2025-10-24",5],["2025-10-25",1],["2025-10-27",1],["2025-10-29",2],["2025-10-30",1],["2025-10-31",3],["2025-11-10",6],["2025-11-11",12],["2025-11-12",4],["2025-11-13",6],["2025-11-16",1],["2025-11-24",2],["2025-11-26",1],["2025-12-11",1],["2025-12-16",1],["2025-12-20",3],["2025-12-26",41],["2025-12-27",21],["2026-01-07",2],["2026-02-04",1],["2026-02-15",2],["2026-03-12",2],["2026-03-15",1],["2026-03-16",1],["2026-03-21",1],["2026-03-30",3],["2026-03-31",2],["2026-04-11",7],["2026-04-13",14],["2026-04-15",12],["2026-04-16",1],["2026-04-17",2],["2026-04-18",5],["2026-04-19",5],["2026-04-20",5],["2026-04-23",8],["2026-04-25",1],["2026-04-28",2],["2026-04-30",2],["2026-05-05",4],["2026-05-06",1],["2026-05-07",8],["2026-05-08",4],["2026-05-09",48],["2026-05-11",6],["2026-05-14",6],["2026-05-15",11],["2026-05-16",7],["2026-05-17",12],["2026-05-18",12],["2026-05-20",5],["2026-05-23",1],["2026-05-24",6],["2026-05-25",12],["2026-05-26",13],["2026-05-27",11],["2026-05-28",14],["2026-05-29",2],["2026-06-01",1],["2026-06-02",1],["2026-06-04",1],["2026-06-05",2],["2026-06-06",2],["2026-06-07",4],["2026-06-08",1],["2026-06-09",1],["2026-06-12",2],["2026-06-13",5],["2026-06-15",9],["2026-06-16",5],["2026-06-17",6],["2026-06-18",2],["2026-06-20",1],["2026-06-21",5],["2026-06-22",8],["2026-06-25",9],["2026-06-27",1],["2026-06-28",1],["2026-06-29",21],["2026-06-30",5],["2026-07-01",4],["2026-07-07",9],["2026-07-13",1],["2026-07-15",1],["2026-07-16",4],["2026-07-20",5],["2026-07-21",2],["2026-07-22",2],["2026-07-23",3],["2026-07-28",15],["2026-07-29",16],["2026-07-30",1],["2026-08-03",1],["2026-08-04",7],["2026-08-05",3],["2026-08-06",2],["2026-08-07",3],["2026-08-09",4],["2026-08-10",23],["2026-08-11",50],["2026-08-12",9],["2026-08-15",10],["2026-08-16",8],["2026-08-17",1],["2026-08-18",20],["2026-08-19",7],["2026-08-20",1],["2026-08-21",1],["2026-08-22",2],["2026-08-25",5],["2026-08-26",8],["2026-08-27",1],["2026-08-28",12],["2026-08-29",1],["2026-08-30",3],["2026-09-03",2],["2026-09-05",4],["2026-09-06",1],["2026-09-07",2],["2026-09-08",3],["2026-09-09",5],["2026-09-10",2],["2026-09-12",6],["2026-09-14",1],["2026-09-16",4],["2026-09-19",7],["2026-09-20",8],["2026-09-21",3],["2026-09-22",1],["2026-09-24",12],["2026-09-25",1],["2026-09-27",2],["2026-10-02",13],["2026-10-03",9],["2026-10-04",7],["2026-10-05",17],["2026-10-06",3],["2026-10-07",11],["2026-10-08",3],["2026-10-09",2],["2026-10-10",18],["2026-10-11",21],["2026-10-12",14],["2026-10-15",2],["2026-10-17",27],["2026-10-18",33],["2026-10-19",33],["2026-10-20",28],["2026-10-21",29],["2026-10-22",3],["2026-10-23",26],["2026-10-24",44],["2026-10-25",11],["2026-10-26",2],["2026-10-28",2],["2026-10-29",1],["2026-10-30",2],["2026-10-31",20],["2026-11-01",24],["2026-11-02",26],["2026-11-03",30],["2026-11-04",42],["2026-11-05",15],["2026-11-06",22],["2026-11-07",24],["2026-11-08",71],["2026-11-09",26],["2026-11-10",24],["2026-11-11",16],["2026-11-12",61],["2026-11-13",153],["2026-11-14",18],["2026-11-15",21],["2026-11-16",30],["2026-11-17",23],["2026-11-18",20],["2026-11-19",6],["2026-11-20",13],["2026-11-21",7],["2026-11-22",5],["2026-11-23",29],["2026-11-24",35],["2026-11-25",52],["2026-11-26",36],["2026-11-27",74],["2026-11-28",85],["2026-11-29",59],["2026-11-30",76],["2026-12-01",35],["2026-12-02",54],["2026-12-03",68],["2026-12-04",19]]}</script>
+<script>
+{
+const S = JSON.parse(document.getElementById('stats').textContent);
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+const fmt = (n) => n.toLocaleString('pt-BR');
+const date = (iso) => new Date(iso + 'T12:00:00');
+const long = (iso) => date(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Um traço por contribuição, em ordem de data.
+const units = S.days.flatMap(([d, n], day) => Array.from({ length: n }, () => ({ day, year: +d.slice(0, 4), week: (date(d).getDay() + 6) % 7 })));
+const count = (f) => units.filter(f).length;
+const perYear = S.years.map((y) => count((u) => u.year === y));
+const Y = S.years.findLast((y) => count((u) => u.year === y) > count((u) => u.year < y));
+const now = count((u) => u.year === Y);
+const before = count((u) => u.year < Y);
+const first = S.years[0];
+const weekNames = ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado', 'domingo'];
+const weekShort = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+const perWeek = weekNames.map((_, i) => count((u) => u.week === i));
+const topDay = weekNames[perWeek.indexOf(Math.max(...perWeek))];
+const last = perYear[S.years.indexOf(Y - 1)];
+const RATIO = 1.7;
+
+const findings = {
+  sum: `Em ${Y}, mais contribuições do que em todos os anos anteriores somados.`,
+  year: last ? `${Y} teve ${fmt(Math.round((now / last) * 10) / 10)} vezes as contribuições de ${Y - 1}.` : `${fmt(now)} contribuições em ${Y}.`,
+  week: `${topDay[0].toUpperCase() + topDay.slice(1)} é o dia com mais contribuições.`,
+};
+
+// Cada organização devolve a posição de todos os traços, os rótulos e, na conta, o lugar do símbolo.
+function columns(W, H, keyOf, totals, names) {
+  const step = W / totals.length;
+  const gap = Math.min(16, step * 0.16);
+  const room = H - 78;
+  const max = Math.max(...totals);
+  let c = 1;
+  while (Math.ceil(max / c) * ((step - gap) / c / RATIO) > room) c++;
+  const px = (step - gap) / c;
+  const py = px / RATIO;
+  const seen = totals.map(() => 0);
+  const at = units.map((u) => { const k = keyOf(u); const i = seen[k]++; return [k * step + gap / 2 + (i % c) * px, H - 46 - (Math.floor(i / c) + 1) * py, 1]; });
+  const labels = [];
+  totals.forEach((n, k) => {
+    const x = (k + 0.5) * step;
+    labels.push({ x, y: H - 36, small: names[k], mid: 1 });
+    if (step > 40 || n === max) labels.push({ x, y: H - 46 - Math.ceil(n / c) * py - 24, big: fmt(n), mid: 1 });
+  });
+  return { px, py, at, labels };
+}
+const layouts = {
+  sum(W, H) {
+    const narrow = W < 640;
+    const mw = narrow ? 112 : Math.min(170, W * 0.15);
+    const mh = (mw * 380) / 515;
+    const gap = narrow ? 28 : 44;
+    const text = narrow ? 76 : 104;
+    let i = 0, j = 0, px, py, at, mark, labels;
+    const place = (c, x, y, k) => [x + (k % c) * px, y + Math.floor(k / c) * py, 1];
+    const off = [0, 0, 0];
+    if (narrow) {
+      let c = 10;
+      const rows = () => Math.ceil(now / c) + Math.ceil(before / c);
+      const room = H - text * 2 - mh - gap * 2;
+      while (rows() * (W / c / RATIO) > room) c++;
+      px = W / c; py = px / RATIO;
+      const h1 = Math.ceil(now / c) * py;
+      const y2 = h1 + text + mh + gap * 2;
+      at = units.map((u) => u.year === Y ? place(c, 0, 0, i++) : u.year < Y ? place(c, 0, y2, j++) : off);
+      mark = { x: 0, y: h1 + text + gap, w: mw };
+      labels = [{ x: 0, y: h1 + 8, big: fmt(now), small: `em ${Y}`, huge: 1 }, { x: 0, y: y2 + Math.ceil(before / c) * py + 8, big: fmt(before), small: `de ${first} a ${Y - 1}`, huge: 1 }];
+    } else {
+      const room = W - mw - gap * 2;
+      const tall = H - text;
+      let r = 10;
+      while ((Math.ceil(now / r) + Math.ceil(before / r)) * (tall / r) * RATIO > room) r++;
+      const a = Math.ceil(now / r), b = Math.ceil(before / r);
+      px = room / (a + b); py = tall / r;
+      const x2 = a * px + mw + gap * 2;
+      at = units.map((u) => u.year === Y ? place(a, 0, 0, i++) : u.year < Y ? place(b, x2, 0, j++) : off);
+      mark = { x: a * px + gap, y: (tall - mh) / 2, w: mw };
+      labels = [{ x: 0, y: tall + 14, big: fmt(now), small: `contribuições em ${Y}`, huge: 1 }, { x: x2, y: tall + 14, big: fmt(before), small: `de ${first} a ${Y - 1}`, huge: 1 }];
+    }
+    return { px, py, at, labels, mark };
+  },
+  year: (W, H) => columns(W, H, (u) => S.years.indexOf(u.year), perYear, S.years.map((y) => (W < 640 ? `’${String(y).slice(2)}` : String(y)))),
+  week: (W, H) => columns(W, H, (u) => u.week, perWeek, weekShort),
+};
+
+const fig = $('fig'), canvas = $('field'), ctx = canvas.getContext('2d'), tip = $('tip');
+let view = 'sum', goal, shown = null, hot = -1, frame = 0, W = 0, H = 0;
+
+function paint() {
+  const dpr = Math.min(devicePixelRatio || 1, 3);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  for (let k = 0; k < units.length; k++) {
+    const [x, y, w, h] = shown[k];
+    if (w <= 0) continue;
+    ctx.fillStyle = units[k].day === hot ? '#ffa800' : units[k].year >= Y ? '#fff' : '#8c8c8c';
+    ctx.fillRect(x, y, w, h);
+  }
+}
+function arrange(animate) {
+  goal = layouts[view](W, H);
+  const to = goal.at.map(([x, y, on]) => [x, y, on * goal.px * 0.74, goal.py * 0.6]);
+  const from = shown ?? to.map(([x, y, , h]) => [x, y, 0, h]);
+  cancelAnimationFrame(frame);
+  label(animate);
+  if (!animate || still) { shown = to; paint(); return; }
+  const start = performance.now();
+  const tick = (t) => {
+    let busy = false;
+    shown = to.map((b, k) => {
+      // Linha a linha, de cima para baixo.
+      const p = Math.min(1, Math.max(0, (t - start - (b[1] / H) * 650) / 420));
+      if (p < 1) busy = true;
+      const e = 1 - (1 - p) ** 3;
+      return b.map((v, n) => from[k][n] + (v - from[k][n]) * e);
+    });
+    paint();
+    if (busy) frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+}
+const bars = [[245, 311, 160, 58, '#0044FF'], [323, 391, 161, 58, '#00B359'], [401, 472, 164, 58, '#FFA800'], [323, 552, 161, 58, '#FA0064'], [245, 632, 160, 59, '#6818F8'], [598, 552, 162, 58, '#FFF'], [598, 632, 162, 59, '#FFF']];
+function label(animate) {
+  const box = $('labels');
+  box.replaceChildren(...goal.labels.map((l) => {
+    const n = el('div', null, `label${l.huge ? ' big' : ''}${l.mid ? ' mid' : ''}`);
+    n.style.left = `${l.x}px`;
+    n.style.top = `${l.y}px`;
+    if (l.big) n.append(el('b', l.big));
+    if (l.small) n.append(el('span', l.small));
+    return n;
+  }));
+  if (!goal.mark) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '245 311 515 380');
+  svg.setAttribute('class', 'mark');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'maior ou igual a');
+  Object.assign(svg.style, { left: `${goal.mark.x}px`, top: `${goal.mark.y}px`, width: `${goal.mark.w}px` });
+  bars.forEach(([x, y, width, height, fill], i) => {
+    const r = document.createElementNS(ns, 'rect');
+    for (const [k, v] of Object.entries({ x, y, width, height, fill })) r.setAttribute(k, v);
+    if (animate) r.style.animationDelay = `${500 + i * 110 + (i > 4 ? 150 : 0)}ms`;
+    else r.style.animation = 'none';
+    svg.append(r);
+  });
+  box.append(svg);
+}
+function show(next) {
+  view = next;
+  document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
+  $('finding').textContent = findings[view];
+  canvas.setAttribute('aria-label', `${findings[view]} Um traço por contribuição.`);
+  clear();
+  arrange(true);
+}
+function clear() { tip.hidden = true; if (hot !== -1) { hot = -1; paint(); } }
+function point(e) {
+  if (!shown) return;
+  const r = canvas.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  let best = -1, min = 14 ** 2;
+  shown.forEach(([a, b, w, h], k) => { if (w <= 0) return; const d = (a + w / 2 - x) ** 2 + (b + h / 2 - y) ** 2; if (d < min) { min = d; best = k; } });
+  if (best < 0) return clear();
+  const day = units[best].day;
+  if (day !== hot) { hot = day; paint(); }
+  const [iso, n] = S.days[day];
+  tip.replaceChildren(el('b', `${fmt(n)} ${n === 1 ? 'contribuição' : 'contribuições'}`), long(iso));
+  tip.hidden = false;
+  tip.style.left = `${Math.max(0, Math.min(W - tip.offsetWidth, x - tip.offsetWidth / 2))}px`;
+  tip.style.top = `${y > tip.offsetHeight + 20 ? y - tip.offsetHeight - 16 : y + 24}px`;
+}
+canvas.addEventListener('pointermove', point);
+canvas.addEventListener('pointerdown', point);
+canvas.addEventListener('pointerleave', clear);
+document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => show(b.dataset.view)));
+
+new ResizeObserver(() => {
+  const w = fig.clientWidth, h = fig.clientHeight;
+  if (!w || (w === W && h === H)) return;
+  const opening = !W;
+  W = w; H = h;
+  const dpr = Math.min(devicePixelRatio || 1, 3);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  if (opening) show(view); else arrange(false);
+}).observe(fig);
+
+// Restante da página.
+$('key').textContent = `Cada traço é uma contribuição no GitHub. Em branco, ${Y}; em cinza, os anos anteriores.`;
+$('updated').textContent = `Atualizado em ${long(S.updated)}`;
+$('rows').append(...S.years.map((y, i) => { const r = el('tr'); r.append(el('td', y), el('td', fmt(perYear[i]))); return r; }));
+let run = 0, best = 0, prev = 0;
+for (const [d] of S.days) { const t = Math.round(Date.parse(d) / 864e5); run = t === prev + 1 ? run + 1 : 1; best = Math.max(best, run); prev = t; }
+const record = S.days.reduce((a, b) => (b[1] > a[1] ? b : a));
+$('nums').append(...[
+  [fmt(S.repos), 'repositórios próprios'],
+  [fmt(S.days.length), 'dias com contribuições'],
+  [fmt(best), 'dias seguidos, a maior sequência'],
+  [fmt(record[1]), `contribuições em ${long(record[0])}, o recorde`],
+].map(([n, t]) => { const d = el('div'); d.append(el('dt', t), el('dd', n)); return d; }));
+const [lang, most] = S.languages[0];
+$('langtitle').textContent = `${lang} é a linguagem principal de ${most} repositórios.`;
+$('langs').append(...S.languages.map(([name, n]) => {
+  const li = el('li'), bar = el('i');
+  bar.style.setProperty('--u', `${100 / most}%`);
+  bar.append(...Array.from({ length: n }, () => el('u')));
+  li.append(el('span', name), bar, el('b', n));
+  return li;
+}));
+}
+</script>
+</body>
+</html>

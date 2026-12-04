@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="225 241 555 520" role="img" aria-label="Governor">
+<style>.eq{fill:#000}@media (prefers-color-scheme: dark){.eq{fill:#fff}}</style>
+<rect x="245" y="311" width="160" height="58" fill="#0044FF"/>
+<rect x="323" y="391" width="161" height="58" fill="#00B359"/>
+<rect x="401" y="472" width="164" height="58" fill="#FFA800"/>
+<rect x="323" y="552" width="161" height="58" fill="#FA0064"/>
+<rect x="245" y="632" width="160" height="59" fill="#6818F8"/>
+<rect class="eq" x="598" y="552" width="162" height="58" fill="#000000"/>
+<rect class="eq" x="598" y="632" width="162" height="59" fill="#000000"/>
+</svg>
