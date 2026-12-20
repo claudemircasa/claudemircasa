@@ -11,119 +11,132 @@
 <meta property="og:url" content="https://claudemircasa.github.io/claudemircasa/">
 <meta property="og:image" content="https://claudemircasa.github.io/claudemircasa/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* IDEIA    o símbolo da Governor é um operador (>=); aqui ele opera sobre dados reais
-   IMAGEM   um traço por contribuição, dos dois lados do símbolo; os mesmos traços se reorganizam por ano e por dia da semana
-   COR      preto e branco; as cinco cores só no símbolo e na faixa; azul e violeta nas badges; âmbar no destaque do ponteiro
-   TIPO     Poppins 600 e 400 */
+/* IDEIA    a identidade científica da Governor aplicada a dados reais: a conta do GitHub lida como uma desigualdade
+   IMAGEM   um traço por contribuição, dos dois lados do sinal; os mesmos traços se reorganizam por ano e por dia da semana
+   COR      página branca, tinta preta e pranchas em cor chapada; âmbar marca um elemento por figura
+   TIPO     STIX Two Text nos títulos e no texto; Poppins na navegação, nos botões e nos rótulos */
 @font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(assets/fonts/poppins-400.woff2) format('woff2'); }
 @font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(assets/fonts/poppins-600.woff2) format('woff2'); }
-:root { color-scheme: dark; --ink: #fff; --muted: #b8b8b8; --line: #333; --past: #8c8c8c; --bg: #000; }
+@font-face { font-family: STIX; font-weight: 400 700; font-display: swap; src: url(assets/fonts/stix-two-text.woff2) format('woff2'); }
+@font-face { font-family: STIX; font-weight: 400 700; font-style: italic; font-display: swap; src: url(assets/fonts/stix-two-text-italic.woff2) format('woff2'); }
+:root { color-scheme: only light; --ink: #000; --muted: #4d525c; --line: #d5d7db; --blue: #04f; --amber: #ffa800; --ui: Poppins, Arial, sans-serif; --edge: max(1.5rem, (100vw - 80rem) / 2); }
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Poppins, Arial, sans-serif; overflow-x: clip; }
-.band { padding: clamp(48px, 6vw, 88px) max(5vw, 16px); }
-.in { max-width: 1240px; margin: 0 auto; }
+body { margin: 0; background: #fff; color: var(--ink); font: 1.125rem/1.5 STIX, Georgia, 'Times New Roman', serif; overflow-x: clip; }
+.in { padding-inline: var(--edge); }
+.sec { padding-top: clamp(3.5rem, 7vw, 6.5rem); }
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
 ul { list-style: none; }
-h1, h2 { font-weight: 600; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
-h1 { font-size: clamp(28px, 3.5vw, 46px); max-width: 21em; }
-h2 { font-size: clamp(26px, 3vw, 40px); }
-h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
-a { color: inherit; text-underline-offset: 4px; }
-:focus-visible { outline: 3px solid #ffa800; outline-offset: 4px; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 4.2vw, 3.9rem); line-height: 1.07; letter-spacing: -.02em; max-width: 15em; }
+h2 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.1; letter-spacing: -.015em; }
+h3 { font-size: 1.35rem; line-height: 1.25; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .muted { color: var(--muted); }
+.lead { margin-top: .5rem; max-width: 40rem; font-size: 1.2rem; line-height: 1.45; color: var(--muted); }
+.caption { margin-top: .6rem; font-style: italic; font-size: 1rem; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
 
-.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px max(5vw, 16px, (100% - 1240px) / 2); }
-.top strong { display: block; font-weight: 600; font-size: 18px; line-height: 1.3; }
-.top img { display: block; height: 24px; width: auto; }
-.hero { padding-top: 16px; padding-bottom: 40px; }
-.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: end; min-height: 104px; }
-.views { display: flex; border: 1px solid #666; }
-.views button { font: inherit; font-size: 15px; color: var(--ink); background: none; border: 0; min-height: 44px; padding: 0 18px; cursor: pointer; white-space: nowrap; }
-.views button:hover { background: #222; }
-.views button[aria-pressed=true] { background: #fff; color: #000; }
-.fig { position: relative; height: clamp(400px, 56vh, 540px); margin-top: 36px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 5.25rem; border-bottom: 1px solid var(--ink); font-family: var(--ui); }
+.top strong { display: block; font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+.top span { display: block; font-size: .9rem; line-height: 1.35; }
+.top a { flex: none; }
+.top img { display: block; height: 3.25rem; width: auto; }
+
+.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.6rem 2.5rem; align-items: end; padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(1.8rem, 3vw, 2.6rem); }
+.head h1 { min-height: 2.14em; display: flex; align-items: end; }
+.views { display: flex; border: 1px solid var(--ink); }
+.views button { font: 400 .95rem var(--ui); color: var(--ink); background: none; border: 0; min-height: 44px; padding: 0 1.1rem; cursor: pointer; white-space: nowrap; }
+.views button + button { border-left: 1px solid var(--ink); }
+.views button:hover { text-decoration: underline; text-underline-offset: .25em; }
+.views button[aria-pressed=true] { background: var(--ink); color: #fff; text-decoration: none; }
+.plate { background: var(--blue); color: #fff; padding-block: clamp(2rem, 4vw, 3.5rem) clamp(1.6rem, 3vw, 2.4rem); }
+.fig { position: relative; height: clamp(400px, 56vh, 540px); }
 .fig canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
 .label { position: absolute; pointer-events: none; white-space: nowrap; line-height: 1.1; }
-.label b { display: block; font-weight: 600; letter-spacing: -.02em; }
-.label span { color: var(--muted); font-size: 15px; }
-.label.big b { font-size: clamp(40px, 5vw, 64px); }
+.label b { display: block; font-weight: 600; letter-spacing: -.015em; }
+.label span { font: 400 .95rem var(--ui); }
+.label.big b { font-size: clamp(2.6rem, 5vw, 4.4rem); }
 .label.mid { transform: translateX(-50%); text-align: center; }
-.label.mid b { font-size: 15px; letter-spacing: 0; }
-.label.mid span { font-size: 14px; }
-.mark { position: absolute; pointer-events: none; }
-.mark rect { animation: bar .42s cubic-bezier(.2, 0, 0, 1) both; transform-box: fill-box; transform-origin: left center; }
-@keyframes bar { from { transform: scaleX(0); opacity: 0; } }
-.tip { position: absolute; z-index: 1; pointer-events: none; background: #fff; color: #000; padding: 8px 12px; font-size: 14px; line-height: 1.3; white-space: nowrap; }
+.label.mid b { font: 600 .95rem var(--ui); letter-spacing: 0; }
+.label.mid span { font-size: .875rem; }
+.sign { position: absolute; pointer-events: none; overflow: visible; animation: sign .5s .5s cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes sign { from { opacity: 0; } }
+.tip { position: absolute; z-index: 1; pointer-events: none; background: #fff; color: #000; padding: .5rem .75rem; font: 400 .875rem/1.3 var(--ui); white-space: nowrap; }
 .tip b { display: block; font-weight: 600; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 28px; font-size: 14px; color: var(--muted); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-top: .7rem; font-style: italic; color: var(--muted); }
+.foot #key { max-width: 46rem; }
 summary { cursor: pointer; }
-table { border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; }
-td, th { text-align: right; padding: 4px 24px 4px 0; font-weight: 400; }
-.stripe { height: 6px; background: linear-gradient(90deg, #04f 20%, #00b359 0 40%, #ffa800 0 60%, #fa0064 0 80%, #6818f8 0); }
+table { border-collapse: collapse; margin-top: .75rem; font: 400 .9rem var(--ui); font-variant-numeric: tabular-nums; color: var(--ink); }
+td, th { text-align: right; padding: .25rem 1.5rem .25rem 0; font-weight: 400; }
 
-.code { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px 72px; }
-.nums { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; margin-top: 36px; }
-.nums div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.nums dd { font-size: clamp(34px, 4vw, 48px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
-.nums dt { color: var(--muted); font-size: 15px; line-height: 1.4; }
-.langs li { display: grid; grid-template-columns: 7em minmax(0, 1fr) 2em; gap: 16px; align-items: center; padding: 11px 0; }
-.langs i { display: flex; height: 22px; }
-.langs i u { flex: 0 0 var(--u); border-right: 3px solid var(--bg); background: repeating-linear-gradient(#fff 0 4px, transparent 4px 6px); }
+.code { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem 4.5rem; align-items: start; }
+.nums { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2rem; margin-top: 2.4rem; }
+.nums div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-top: .7rem; border-top: 1px solid var(--ink); }
+.nums dd { font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 600; line-height: 1.1; letter-spacing: -.015em; }
+.nums dt { color: var(--muted); line-height: 1.4; }
+.langs li { display: grid; grid-template-columns: 7em minmax(0, 1fr) 2em; gap: 1rem; align-items: center; padding: .8rem 0; border-top: 1px solid var(--line); font: 400 1rem var(--ui); }
+.langs li:first-child { border-top-color: var(--ink); }
+.langs i { display: flex; height: 1.4rem; }
+.langs i u { flex: 0 0 var(--u); border-right: 2px solid #fff; background: var(--ink); }
+.langs li:first-child i u { background: var(--blue); }
 .langs b { font-weight: 600; text-align: right; }
-.langs p { margin-top: 12px; font-size: 14px; }
 
-.lab { --bg: #fff; --ink: #000; --muted: #555; --line: #d4d4d4; background: var(--bg); color: var(--ink); color-scheme: light; }
-.lab .in { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 72px; }
-.lab ul { margin-top: 28px; }
-.lab li { border-top: 1px solid var(--line); }
-.lab li a { display: block; padding: 18px 0; text-decoration: none; }
-.lab li a:hover h3 { color: #04f; text-decoration: underline; }
-.lab li p { color: var(--muted); margin-top: 2px; }
-.lab :focus-visible { outline-color: #04f; }
-
-.certs { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px 72px; }
-.certs p { margin-top: 20px; max-width: 26em; }
-.certs ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.certs img { display: block; width: 100%; height: auto; transition: transform .18s cubic-bezier(.2, 0, 0, 1); }
+.grid { display: grid; margin-top: clamp(1.6rem, 3vw, 2.6rem); gap: 3rem 2rem; }
+.papers { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.products { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.4rem 1.5rem; }
+.grid li { position: relative; }
+.grid img { display: block; width: 100%; height: auto; }
+.grid h3 { margin-top: 1.1rem; }
+.grid h3 a { text-decoration: none; }
+.grid h3 a::after { content: ''; position: absolute; inset: 0; }
+.grid li:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
+.grid h3 + p { margin-top: .4rem; line-height: 1.45; color: var(--muted); }
+.products .caption { font-size: .95rem; min-height: 4.2em; }
+.certs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .certs a { display: block; }
-.certs a:hover img { transform: translateY(-6px); }
-footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; }
-footer img { display: block; height: 40px; width: auto; }
-footer.band { padding-block: 48px; }
-footer nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
-@media (max-width: 860px) {
-  .head, .code, .lab .in, .certs { grid-template-columns: minmax(0, 1fr); }
+.certs a:hover { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+footer { margin-top: clamp(3.5rem, 7vw, 6.5rem); padding-block: 3rem; background: var(--ink); color: #fff; }
+footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; }
+footer img { display: block; height: min(4rem, 12vw); width: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; font: 400 1rem var(--ui); }
+footer :focus-visible, .plate :focus-visible { outline-color: var(--amber); }
+@media (max-width: 64rem) {
+  .products { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+}
+@media (max-width: 54rem) {
+  .head, .code { grid-template-columns: minmax(0, 1fr); }
+  .head h1 { min-height: 0; }
   .views { justify-self: start; }
 }
-@media (max-width: 600px) {
-  .top img { height: 18px; }
-  .top span { font-size: 13px; }
+@media (max-width: 38rem) {
   .views { width: 100%; }
-  .views button { flex: 1 1 auto; padding: 0 8px; font-size: 14px; }
-  .fig { height: 560px; margin-top: 28px; }
-  .label.mid b, .label.mid span { font-size: 13px; }
-  .certs ul { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .langs li { grid-template-columns: 6em minmax(0, 1fr) 1.6em; gap: 10px; }
+  .views button { flex: 1 1 auto; padding: 0 .3rem; font-size: clamp(.75rem, 3.6vw, .875rem); }
+  .fig { height: 560px; }
+  .label.mid b, .label.mid span { font-size: .8rem; }
+  .products { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
+  .products .caption { min-height: 0; }
+  .certs { grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .langs li { grid-template-columns: 5em minmax(0, 1fr) 1.6em; gap: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mark rect { animation: none; }
-  .certs img { transition: none; }
+  .sign { animation: none; }
 }
 </style>
 </head>
 <body>
-<header class="top">
+<header class="top in">
   <div><strong>Claudemir Casa</strong><span class="muted">Fundador e CTO da Governor</span></div>
-  <a href="https://governor.ltd"><img src="assets/governor-lockup-dark.svg" width="170" height="24" alt="Governor"></a>
+  <a href="https://governor.ltd"><picture><source media="(max-width: 38rem)" srcset="assets/governor-logo-selo.svg" width="136" height="52"><source media="(max-width: 46rem)" srcset="assets/governor-logo-gov.svg" width="227" height="52"><img src="assets/governor-logo.svg" width="347" height="52" alt="Governor, laboratório de pesquisa e desenvolvimento"></picture></a>
 </header>
 
 <main>
-<section class="band hero"><div class="in">
-  <div class="head">
+<section>
+  <div class="head in">
     <h1 id="finding" aria-live="polite">Cada traço é uma contribuição no GitHub.</h1>
     <div class="views" role="group" aria-label="Organizar os traços">
       <button type="button" data-view="sum" aria-pressed="true">A conta</button>
@@ -131,60 +144,60 @@ footer nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
       <button type="button" data-view="week" aria-pressed="false">Por dia da semana</button>
     </div>
   </div>
-  <figure class="fig" id="fig"><canvas id="field" role="img"></canvas><div id="labels"></div><div class="tip" id="tip" hidden></div></figure>
-  <div class="foot">
+  <div class="plate in"><figure class="fig" id="fig"><canvas id="field" role="img"></canvas><div id="labels"></div><div class="tip" id="tip" hidden></div></figure></div>
+  <div class="foot in">
     <span id="key"></span>
     <details><summary>Ver os números por ano</summary><table><thead><tr><th scope="col">Ano</th><th scope="col">Contribuições</th></tr></thead><tbody id="rows"></tbody></table></details>
     <span id="updated"></span>
   </div>
-</div></section>
-<div class="stripe"></div>
+</section>
 
-<section class="band"><div class="in code">
+<section class="sec in code">
   <div>
     <h2 id="langtitle">Linguagens</h2>
     <dl class="nums" id="nums"></dl>
   </div>
-  <div class="langs"><ul id="langs"></ul><p class="muted">Cada bloco é um repositório, contado pela linguagem principal.</p></div>
-</div></section>
+  <div class="langs"><ul id="langs"></ul><p class="caption">Cada bloco é um repositório, contado pela linguagem principal.</p></div>
+</section>
 
-<section class="band lab"><div class="in">
-  <div>
-    <h2>Produtos que saem do laboratório</h2>
-    <ul>
-      <li><a href="https://governor.ltd/products/gph"><h3>gPh</h3><p>Pedais, amps e gabinetes em tempo real no seu celular.</p></a></li>
-      <li><a href="https://governor.ltd/products/vph"><h3>Voice Studio</h3><p>Afinação automática e efeitos de voz ao vivo.</p></a></li>
-      <li><a href="https://governor.ltd/products/harpa-crista"><h3>Harpa Cristã Cifrada</h3><p>O hinário oficial, na palma da sua mão.</p></a></li>
-      <li><a href="https://governor.ltd/products/direct-framework"><h3>Direct Framework</h3><p>Sites rápidos com CMS, prontos para buscadores e agentes de IA.</p></a></li>
-      <li><a href="https://governor.ltd/products/aml"><h3>AML</h3><p>A linguagem da Governor para desenvolvimento guiado por IA.</p></a></li>
-    </ul>
-  </div>
-  <div>
-    <h2>Pesquisas publicadas em coautoria</h2>
-    <ul>
-      <li><a href="https://governor.ltd/research/gcn-obstetric-hospitalization-flows"><h3 lang="en">Graph Convolutional Networks for Temporal Vulnerability Classification in Obstetric Hospitalization Flows from SUS</h3><p>SIBGRAPI 2026</p></a></li>
-      <li><a href="https://governor.ltd/research/multimodal-emotion-recognition-children"><h3 lang="en">A Computerized Multimodal Battery for Emotion Recognition and Visual Attention Assessment in School-Aged Children</h3><p>ICEIS 2026</p></a></li>
-      <li><a href="https://governor.ltd/research/smartwatch-driver-stress-anxiety"><h3 lang="en">A Smartwatch-Based Approach to Support and Analysis of Driver Stress and Anxiety</h3><p>WEBIST 2025</p></a></li>
-    </ul>
-  </div>
-</div></section>
-
-<section class="band"><div class="in certs">
-  <div><h2>Certificados em inteligência artificial</h2><p class="muted">Emitidos pela Coursera e autorizados pela IBM. Cada um abre a credencial no Credly.</p></div>
-  <ul>
-    <li><a href="https://www.credly.com/badges/2dd67249-8f62-4cb5-a6fa-41f5ed902e49/public_url"><img src="assets/badges/ai-engineering.svg" width="400" height="400" alt="AI Engineering Professional Certificate"></a></li>
-    <li><a href="https://www.credly.com/badges/d0ae4d1a-13ac-494b-8264-19b800a32b21/public_url"><img src="assets/badges/machine-learning-python.svg" width="400" height="400" alt="Machine Learning with Python"></a></li>
-    <li><a href="https://www.credly.com/badges/77d77ebe-ab00-4d86-9684-2e4870fcb60d/public_url"><img src="assets/badges/deep-learning-keras.svg" width="400" height="400" alt="Deep Learning Essentials with Keras"></a></li>
-    <li><a href="https://www.credly.com/badges/35dab72a-6b83-45bf-8297-a9ea17e7826f/public_url"><img src="assets/badges/computer-vision.svg" width="400" height="400" alt="Computer Vision and Image Processing Essentials"></a></li>
-    <li><a href="https://www.credly.com/badges/5109b87b-46dd-4a8f-82cc-b36594e3d78c/public_url"><img src="assets/badges/deep-neural-networks-pytorch.svg" width="400" height="400" alt="Deep Neural Networks with PyTorch"></a></li>
-    <li><a href="https://www.credly.com/badges/997eef66-82ff-4940-b4f0-29096e3d63ba/public_url"><img src="assets/badges/deep-learning-tensorflow.svg" width="400" height="400" alt="Deep Learning with TensorFlow"></a></li>
+<section class="sec in">
+  <h2>Pesquisas</h2>
+  <p class="lead">Artigos publicados em coautoria.</p>
+  <ul class="grid papers">
+    <li><img src="assets/figuras/gcn-obstetric-hospitalization-flows.svg" width="400" height="400" alt="" loading="lazy"><p class="caption">Convolução em grafo: o nó âmbar ouve os vizinhos, depois os vizinhos deles.</p><h3 lang="en"><a href="https://governor.ltd/research/gcn-obstetric-hospitalization-flows">Graph Convolutional Networks for Temporal Vulnerability Classification in Obstetric Hospitalization Flows from SUS</a></h3><p>SIBGRAPI 2026</p></li>
+    <li><img src="assets/figuras/multimodal-emotion-recognition-children.svg" width="400" height="400" alt="" loading="lazy"><p class="caption">Seis expressões com os mesmos traços, em posições diferentes.</p><h3 lang="en"><a href="https://governor.ltd/research/multimodal-emotion-recognition-children">A Computerized Multimodal Battery for Emotion Recognition and Visual Attention Assessment in School-Aged Children</a></h3><p>ICEIS 2026</p></li>
+    <li><img src="assets/figuras/smartwatch-driver-stress-anxiety.svg" width="400" height="400" alt="" loading="lazy"><p class="caption">Oscilador de Van der Pol, usado em 1928 como modelo do batimento do coração.</p><h3 lang="en"><a href="https://governor.ltd/research/smartwatch-driver-stress-anxiety">A Smartwatch-Based Approach to Support and Analysis of Driver Stress and Anxiety</a></h3><p>WEBIST 2025</p></li>
   </ul>
-</div></section>
+</section>
+
+<section class="sec in">
+  <h2>Produtos</h2>
+  <p class="lead">O que sai do laboratório da Governor. Cada figura mostra uma ideia que explica o produto.</p>
+  <ul class="grid products">
+    <li><img src="assets/figuras/gph.svg" width="400" height="400" alt="" loading="lazy"><p class="caption">Distorção: o ganho sobe e a onda achata, y = tanh(g · sen t).</p><h3><a href="https://governor.ltd/products/gph">gPh</a></h3><p>Pedais, amps e gabinetes em tempo real no seu celular.</p></li>
+    <li><img src="assets/figuras/vph.svg" width="400" height="400" alt="" loading="lazy"><p class="caption">A voz desliza; a afinação a leva ao semitom mais próximo.</p><h3><a href="https://governor.ltd/products/vph">Voice Studio</a></h3><p>Afinação automática e efeitos de voz ao vivo.</p></li>
+    <li><img src="assets/figuras/harpa-crista.svg" width="400" height="400" alt="" loading="lazy"><p class="caption">Uma corda vibrando: do primeiro ao sexto harmônico.</p><h3><a href="https://governor.ltd/products/harpa-crista">Harpa Cristã Cifrada</a></h3><p>O hinário oficial, na palma da sua mão.</p></li>
+    <li><img src="assets/figuras/direct-framework.svg" width="400" height="400" alt="" loading="lazy"><p class="caption">Um quadrado feito de 21 quadrados, todos de tamanhos diferentes.</p><h3><a href="https://governor.ltd/products/direct-framework">Direct Framework</a></h3><p>Sites rápidos com CMS, prontos para buscadores e agentes de IA.</p></li>
+    <li><img src="assets/figuras/aml.svg" width="400" height="400" alt="" loading="lazy"><p class="caption">Ordem parcial: cada ponto só vem depois dos que estão abaixo dele.</p><h3><a href="https://governor.ltd/products/aml">AML</a></h3><p>A linguagem da Governor para desenvolvimento guiado por IA.</p></li>
+  </ul>
+</section>
+
+<section class="sec in">
+  <h2>Certificados em inteligência artificial</h2>
+  <p class="lead">Emitidos pela Coursera e autorizados pela IBM. Cada um abre a credencial no Credly.</p>
+  <ul class="grid certs">
+    <li><a href="https://www.credly.com/badges/2dd67249-8f62-4cb5-a6fa-41f5ed902e49/public_url"><img src="assets/badges/ai-engineering.svg" width="400" height="400" loading="lazy" alt="AI Engineering Professional Certificate"></a></li>
+    <li><a href="https://www.credly.com/badges/d0ae4d1a-13ac-494b-8264-19b800a32b21/public_url"><img src="assets/badges/machine-learning-python.svg" width="400" height="400" loading="lazy" alt="Machine Learning with Python"></a></li>
+    <li><a href="https://www.credly.com/badges/77d77ebe-ab00-4d86-9684-2e4870fcb60d/public_url"><img src="assets/badges/deep-learning-keras.svg" width="400" height="400" loading="lazy" alt="Deep Learning Essentials with Keras"></a></li>
+    <li><a href="https://www.credly.com/badges/35dab72a-6b83-45bf-8297-a9ea17e7826f/public_url"><img src="assets/badges/computer-vision.svg" width="400" height="400" loading="lazy" alt="Computer Vision and Image Processing Essentials"></a></li>
+    <li><a href="https://www.credly.com/badges/5109b87b-46dd-4a8f-82cc-b36594e3d78c/public_url"><img src="assets/badges/deep-neural-networks-pytorch.svg" width="400" height="400" loading="lazy" alt="Deep Neural Networks with PyTorch"></a></li>
+    <li><a href="https://www.credly.com/badges/997eef66-82ff-4940-b4f0-29096e3d63ba/public_url"><img src="assets/badges/deep-learning-tensorflow.svg" width="400" height="400" loading="lazy" alt="Deep Learning with TensorFlow"></a></li>
+  </ul>
+</section>
 </main>
 
-<div class="stripe"></div>
-<footer class="band"><div class="in">
-  <a href="https://governor.ltd"><img src="assets/governor-lockup-dark.svg" width="284" height="40" alt="Governor"></a>
+<footer class="in"><div class="row">
+  <a href="https://governor.ltd"><img src="assets/governor-logo-negativo.svg" width="427" height="64" alt="Governor, laboratório de pesquisa e desenvolvimento"></a>
   <nav aria-label="Links"><a href="https://github.com/claudemircasa">GitHub</a><a href="https://governor.ltd/team/claudemir-casa">Perfil na Governor</a><a href="https://governor.ltd/contact">Contato</a></nav>
 </div></footer>
 
@@ -220,7 +233,7 @@ const findings = {
   week: `${topDay[0].toUpperCase() + topDay.slice(1)} é o dia com mais contribuições.`,
 };
 
-// Cada organização devolve a posição de todos os traços, os rótulos e, na conta, o lugar do símbolo.
+// Cada organização devolve a posição de todos os traços, os rótulos e, na conta, o lugar do sinal.
 function columns(W, H, keyOf, totals, names) {
   const step = W / totals.length;
   const gap = Math.min(16, step * 0.16);
@@ -243,9 +256,9 @@ function columns(W, H, keyOf, totals, names) {
 const layouts = {
   sum(W, H) {
     const narrow = W < 640;
-    const mw = narrow ? 112 : Math.min(170, W * 0.15);
-    const mh = (mw * 380) / 515;
-    const gap = narrow ? 28 : 44;
+    const mw = narrow ? 76 : Math.min(120, W * 0.11);
+    const mh = (mw * 130) / 120;
+    const gap = narrow ? 28 : Math.min(56, W * 0.05);
     const text = narrow ? 76 : 104;
     let i = 0, j = 0, px, py, at, mark, labels;
     const place = (c, x, y, k) => [x + (k % c) * px, y + Math.floor(k / c) * py, 1];
@@ -289,7 +302,7 @@ function paint() {
   for (let k = 0; k < units.length; k++) {
     const [x, y, w, h] = shown[k];
     if (w <= 0) continue;
-    ctx.fillStyle = units[k].day === hot ? '#ffa800' : units[k].year >= Y ? '#fff' : '#8c8c8c';
+    ctx.fillStyle = units[k].day === hot ? '#ffa800' : units[k].year >= Y ? '#fff' : '#000';
     ctx.fillRect(x, y, w, h);
   }
 }
@@ -315,7 +328,6 @@ function arrange(animate) {
   };
   frame = requestAnimationFrame(tick);
 }
-const bars = [[245, 311, 160, 58, '#0044FF'], [323, 391, 161, 58, '#00B359'], [401, 472, 164, 58, '#FFA800'], [323, 552, 161, 58, '#FA0064'], [245, 632, 160, 59, '#6818F8'], [598, 552, 162, 58, '#FFF'], [598, 632, 162, 59, '#FFF']];
 function label(animate) {
   const box = $('labels');
   box.replaceChildren(...goal.labels.map((l) => {
@@ -329,18 +341,15 @@ function label(animate) {
   if (!goal.mark) return;
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '245 311 515 380');
-  svg.setAttribute('class', 'mark');
+  svg.setAttribute('viewBox', '0 0 120 130');
+  svg.setAttribute('class', 'sign');
   svg.setAttribute('role', 'img');
   svg.setAttribute('aria-label', 'maior ou igual a');
   Object.assign(svg.style, { left: `${goal.mark.x}px`, top: `${goal.mark.y}px`, width: `${goal.mark.w}px` });
-  bars.forEach(([x, y, width, height, fill], i) => {
-    const r = document.createElementNS(ns, 'rect');
-    for (const [k, v] of Object.entries({ x, y, width, height, fill })) r.setAttribute(k, v);
-    if (animate) r.style.animationDelay = `${500 + i * 110 + (i > 4 ? 150 : 0)}ms`;
-    else r.style.animation = 'none';
-    svg.append(r);
-  });
+  if (!animate) svg.style.animation = 'none';
+  const sign = document.createElementNS(ns, 'path');
+  for (const [k, v] of Object.entries({ d: 'M4 8 112 49 4 90M4 122H116', fill: 'none', stroke: '#ffa800', 'stroke-width': 16, 'stroke-linejoin': 'round' })) sign.setAttribute(k, v);
+  svg.append(sign);
   box.append(svg);
 }
 function show(next) {
@@ -384,7 +393,7 @@ new ResizeObserver(() => {
 }).observe(fig);
 
 // Restante da página.
-$('key').textContent = `Cada traço é uma contribuição no GitHub. Em branco, ${Y}; em cinza, os anos anteriores.`;
+$('key').textContent = `Cada traço é uma contribuição no GitHub. Em branco, ${Y}; em preto, os anos anteriores.`;
 $('updated').textContent = `Atualizado em ${long(S.updated)}`;
 $('rows').append(...S.years.map((y, i) => { const r = el('tr'); r.append(el('td', y), el('td', fmt(perYear[i]))); return r; }));
 let run = 0, best = 0, prev = 0;
